@@ -94,24 +94,22 @@ export const OPEN_HOUR = 10
 export const CLOSE_HOUR = 20
 export const SLOT_MINUTES = 30
 
-/** Deterministic pseudo-random "already busy" slots so the demo feels real. */
-export function isPreBooked(barberId: string, date: string, time: string): boolean {
-  const str = `${barberId}|${date}|${time}`
-  let hash = 0
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash * 31 + str.charCodeAt(i)) | 0
-  }
-  return Math.abs(hash) % 10 < 3 // ~30% of slots are taken
+/** How far ahead customers may book. */
+export const BOOKING_WINDOW_DAYS = 30
+
+export function getService(id: string): Service | undefined {
+  return SERVICES.find((s) => s.id === id)
 }
 
-export function generateSlots(): string[] {
-  const slots: string[] = []
-  for (let h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
-    for (let m = 0; m < 60; m += SLOT_MINUTES) {
-      slots.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`)
-    }
-  }
-  return slots
+export function getBarber(id: string): Barber | undefined {
+  return BARBERS.find((b) => b.id === id)
+}
+
+/** Local midnight today — the earliest bookable day. */
+export function startOfToday(): Date {
+  const d = new Date()
+  d.setHours(0, 0, 0, 0)
+  return d
 }
 
 export function toISODate(d: Date): string {

@@ -1,16 +1,53 @@
+/* ==========================================================================
+   TrimTime — premium editorial design system
+   Paper, espresso ink and antique brass. Hairline rules over heavy shadows.
+   ========================================================================== */
+
+:root,
+:root[data-theme='light'] {
+  --paper: #faf7f2;
+  --surface: #ffffff;
+  --surface-sunk: #f4efe7;
+  --ink: #1c1614;
+  --ink-soft: #5c5048;
+  --muted: #6e6358;
+  --rule: #e6dfd4;
+  --rule-strong: #d5cabb;
+  --brass: #b8863b;
+  --brass-tint: rgba(184, 134, 59, 0.1);
+  --on-brass: #1c1614;
+  --danger: #a8342c;
+  --danger-tint: rgba(168, 52, 44, 0.08);
+  --success: #4a7c48;
+  --shadow-card: 0 1px 2px rgba(28, 22, 20, 0.04), 0 10px 30px -18px rgba(28, 22, 20, 0.22);
+}
+
+:root[data-theme='dark'] {
+  --paper: #14100e;
+  --surface: #1c1714;
+  --surface-sunk: #241d19;
+  --ink: #f2ede5;
+  --ink-soft: #c4b8ac;
+  --muted: #9a8e82;
+  --rule: #2f2620;
+  --rule-strong: #40352d;
+  --brass: #d6a455;
+  --brass-tint: rgba(214, 164, 85, 0.12);
+  --on-brass: #14100e;
+  --danger: #e5736a;
+  --danger-tint: rgba(229, 115, 106, 0.12);
+  --success: #7fae72;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+}
+
 :root {
-  --bg: #0e0f13;
-  --surface: #171921;
-  --surface-2: #1f2230;
-  --border: #2c3042;
-  --text: #eef0f6;
-  --muted: #9aa0b4;
-  --gold: #d4a04c;
-  --gold-strong: #e8b664;
-  --danger: #e5484d;
-  --success: #46a758;
-  --radius: 14px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 4px;
+  --radius-sm: 2px;
+  --gutter: 4.5rem;
+  --row-h: 46px;
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 * {
@@ -19,39 +56,86 @@
 
 body {
   margin: 0;
-  background:
-    radial-gradient(900px 400px at 80% -10%, rgba(212, 160, 76, 0.12), transparent 60%),
-    radial-gradient(700px 400px at 0% 110%, rgba(70, 90, 160, 0.10), transparent 60%),
-    var(--bg);
-  color: var(--text);
-  font-family: 'Inter', system-ui, sans-serif;
-  line-height: 1.5;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.6;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
-h1, h2, h3 {
-  font-family: 'Sora', system-ui, sans-serif;
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   margin: 0 0 0.5rem;
 }
 
 h2 {
-  font-size: 1.35rem;
-  margin: 1.75rem 0 1rem;
+  font-size: 1.75rem;
+  margin: 2.5rem 0 1.5rem;
 }
 
+h3 {
+  font-size: 1.1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.8rem;
+}
+
+/* Mono is the utility voice: times, prices, counts, eyebrow labels. */
+.eyebrow,
+.tagline,
+.chip,
+.price,
+.calendar-weekday,
+.bookings h3 {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+a {
+  color: var(--brass);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Shell ---------- */
 .app {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 3rem;
+  padding: 2.5rem 1.5rem 4rem;
 }
 
-/* ---------- Header ---------- */
 .header {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
+  gap: 1.25rem;
+  align-items: flex-end;
   justify-content: space-between;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .brand {
@@ -61,33 +145,35 @@ h2 {
 }
 
 .brand-icon {
-  font-size: 2.4rem;
+  font-size: 1.9rem;
+  line-height: 1;
 }
 
 .brand h1 {
-  font-size: 1.7rem;
+  font-size: 2.1rem;
+  font-weight: 700;
   margin: 0;
-  letter-spacing: 0.5px;
 }
 
 .brand h1::after {
   content: '.';
-  color: var(--gold);
+  color: var(--brass);
 }
 
 .tagline {
-  margin: 0;
+  margin: 0.25rem 0 0;
   color: var(--muted);
-  font-size: 0.85rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .tabs {
   display: flex;
-  gap: 0.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.3rem;
+  gap: 1.25rem;
 }
 
 .tab {
@@ -95,116 +181,148 @@ h2 {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-weight: 600;
-  padding: 0.5rem 1.1rem;
-  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.35rem 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--ink);
 }
 
 .tab.active {
-  background: var(--gold);
-  color: #1a1204;
+  color: var(--ink);
+  border-bottom-color: var(--brass);
 }
 
 .badge {
-  background: rgba(0, 0, 0, 0.25);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  background: var(--brass-tint);
+  color: var(--brass);
   border-radius: 999px;
-  font-size: 0.72rem;
-  padding: 0.05rem 0.45rem;
+  padding: 0.1rem 0.4rem;
 }
 
-.tab:not(.active) .badge {
-  background: var(--surface-2);
-  color: var(--gold);
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
-/* ---------- Stepper ---------- */
+.theme-toggle:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+/* ---------- Stepper ----------
+   Booking really is an ordered sequence, so the numbers carry information. */
 .stepper {
-  display: flex;
-  gap: 0.4rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
   list-style: none;
   padding: 0;
-  margin: 2rem 0 0.5rem;
+  margin: 2.5rem 0 0;
 }
 
 .step {
-  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-top: 0.7rem;
+  border-top: 2px solid var(--rule);
   color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  border-top: 3px solid var(--border);
-  padding-top: 0.6rem;
-}
-
-.step.active {
-  color: var(--gold-strong);
-  border-top-color: var(--gold);
-}
-
-.step.done {
-  color: var(--success);
-  border-top-color: var(--success);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .step-dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--surface-2);
+  font-family: var(--mono);
   font-size: 0.75rem;
+  font-weight: 500;
 }
 
-.step.active .step-dot {
-  background: var(--gold);
-  color: #1a1204;
+.step-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.step.active {
+  color: var(--ink);
+  border-top-color: var(--brass);
+}
+
+.step.done {
+  color: var(--ink-soft);
+  border-top-color: var(--rule-strong);
 }
 
 .step.done .step-dot {
-  background: var(--success);
-  color: #04150a;
+  color: var(--success);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .step-label {
     display: none;
   }
 }
 
-/* ---------- Cards / grids ---------- */
+/* ---------- Cards ---------- */
 .grid {
   display: grid;
   gap: 1rem;
 }
 
 .services-grid {
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
 }
 
 .barbers-grid {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
 }
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
-  padding: 1.15rem;
+  padding: 1.35rem;
   text-align: left;
   color: inherit;
   font: inherit;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  gap: 0.4rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 button.card {
@@ -212,14 +330,13 @@ button.card {
 }
 
 button.card:hover {
-  transform: translateY(-3px);
-  border-color: var(--gold);
-  box-shadow: var(--shadow);
+  border-color: var(--rule-strong);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
 }
 
 .card.selected {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 1px var(--gold) inset;
+  border-color: var(--brass);
 }
 
 .card.static {
@@ -227,13 +344,16 @@ button.card:hover {
 }
 
 .service-icon {
-  font-size: 1.6rem;
+  font-size: 1.35rem;
+  margin-bottom: 0.35rem;
 }
 
 .service-name,
 .barber-name {
-  font-weight: 700;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .service-desc {
@@ -244,266 +364,443 @@ button.card:hover {
 
 .service-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  margin-top: 0.4rem;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
 }
 
 .chip {
-  background: var(--surface-2);
-  border-radius: 999px;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.75rem;
   color: var(--muted);
 }
 
 .price {
-  color: var(--gold-strong);
-  font-weight: 700;
-  font-size: 1.05rem;
+  color: var(--brass);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
 }
 
 .avatar {
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--gold), #8a6224);
-  color: #1a1204;
-  font-weight: 800;
-  margin-bottom: 0.3rem;
+  background: var(--brass-tint);
+  border: 1px solid var(--brass);
+  color: var(--brass);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
 
 .barber-role {
-  color: var(--gold-strong);
-  font-size: 0.8rem;
-  font-weight: 600;
+  color: var(--brass);
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
 .barber-rating {
   font-size: 0.85rem;
+  color: var(--ink-soft);
 }
 
 .barber-days {
   font-size: 0.75rem;
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
 }
 
-.muted {
-  color: var(--muted);
-}
-
-.small {
-  font-size: 0.78rem;
-}
-
-/* ---------- Calendar & slots ---------- */
+/* ---------- Date & time ---------- */
 .datetime-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 360px) 1fr;
-  gap: 1.5rem;
+  grid-template-columns: minmax(270px, 330px) 1fr;
+  gap: 2.5rem;
   align-items: start;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .datetime-layout {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
 
 .calendar {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
-  padding: 1rem;
+  padding: 1.25rem;
 }
 
 .calendar-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .calendar-title {
-  font-weight: 700;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .icon-btn {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  width: 2rem;
-  height: 2rem;
-  border-radius: 8px;
-  font-size: 1.1rem;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  line-height: 1;
   cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.icon-btn:hover {
-  border-color: var(--gold);
+.icon-btn:hover:not(:disabled) {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 0.25rem;
+  gap: 2px;
 }
 
 .calendar-weekday {
   text-align: center;
-  font-size: 0.7rem;
   color: var(--muted);
-  padding: 0.3rem 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  padding: 0.4rem 0 0.6rem;
+  font-size: 0.62rem;
 }
 
 .calendar-day {
   aspect-ratio: 1;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text);
-  border-radius: 9px;
-  font: inherit;
-  font-size: 0.88rem;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 0.8rem;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .calendar-day:hover:not(:disabled) {
-  background: var(--surface-2);
+  background: var(--brass-tint);
+  color: var(--brass);
 }
 
 .calendar-day:disabled {
-  color: #4a4e60;
+  color: var(--rule-strong);
   cursor: not-allowed;
 }
 
 .calendar-day.today {
-  border-color: var(--border);
+  border-color: var(--rule-strong);
+}
+
+/* Bookable day, but nothing fits the chosen service any more. */
+.calendar-day.full {
+  text-decoration: line-through;
+  text-decoration-color: var(--danger);
 }
 
 .calendar-day.selected {
-  background: var(--gold);
-  color: #1a1204;
-  font-weight: 700;
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--on-brass);
+  font-weight: 600;
 }
 
+.calendar-note {
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ---------- The ledger ----------
+   A barbershop keeps a ruled day-book: times down the margin, appointments
+   written across. Rendering slots this way makes duration legible — an
+   appointment is as tall as it is long. */
 .slots-panel {
-  min-height: 200px;
+  min-height: 240px;
 }
 
-.timeslots {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+.ledger-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
-.slot {
+.ledger-date {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ledger {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
   background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  border-radius: 9px;
-  padding: 0.5rem 0;
+  overflow: hidden;
+}
+
+.ledger-rows {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: var(--gutter) 1fr;
+  align-items: stretch;
+  height: var(--row-h);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-row:last-child {
+  border-bottom: 0;
+}
+
+.ledger-time {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.9rem;
+  border-right: 1px solid var(--rule);
+  background: var(--surface-sunk);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.ledger-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
+  text-align: left;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
-.slot:hover:not(:disabled) {
-  border-color: var(--gold);
+.ledger-slot:hover:not(:disabled) {
+  background: var(--brass-tint);
+  color: var(--brass);
 }
 
-.slot:disabled {
-  color: #4a4e60;
-  text-decoration: line-through;
+/* The affordance appears on approach rather than shouting from every row. */
+.ledger-slot::after {
+  content: 'Book';
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ledger-slot:hover:not(:disabled)::after,
+.ledger-slot:focus-visible::after {
+  opacity: 1;
+}
+
+.ledger-slot:disabled {
   cursor: not-allowed;
+  color: var(--muted);
+  /* Hatching reads as "spoken for" without shouting. */
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    var(--surface-sunk) 5px,
+    var(--surface-sunk) 10px
+  );
 }
 
-.slot.selected {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #1a1204;
-  font-weight: 700;
+.ledger-slot:disabled::after {
+  content: none;
 }
 
-/* ---------- Form & summary ---------- */
+.ledger-note {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* The selected appointment, drawn to its true length. */
+.ledger-selection {
+  position: absolute;
+  left: var(--gutter);
+  right: 0;
+  background: var(--brass);
+  color: var(--on-brass);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  pointer-events: none;
+  transition:
+    top 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ledger-selection strong {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ledger-selection span {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+
+.ledger-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.slots-empty {
+  margin: 1rem 0 0;
+  padding: 1.5rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Confirm ---------- */
 .confirm-layout {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 1.5rem;
+  grid-template-columns: minmax(260px, 320px) 1fr;
+  gap: 2.5rem;
   align-items: start;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .confirm-layout {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 }
 
 .summary dl {
   margin: 0.5rem 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
 }
 
-.summary dl div {
+.summary dl > div {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .summary dt {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--muted);
 }
 
 .summary dd {
   margin: 0;
-  font-weight: 600;
+  font-size: 0.9rem;
   text-align: right;
 }
 
 .summary .total {
-  border-top: 1px dashed var(--border);
-  padding-top: 0.55rem;
-  margin-top: 0.25rem;
+  border-bottom: 0;
+  padding-top: 0.9rem;
 }
 
 .summary .total dd {
-  color: var(--gold-strong);
-  font-size: 1.15rem;
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  color: var(--brass);
 }
 
-.booking-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
+/* ---------- Forms ---------- */
 .booking-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  font-weight: 600;
-  font-size: 0.9rem;
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
 }
 
 .booking-form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.7rem 0.85rem;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--text);
-  padding: 0.7rem 0.9rem;
-  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: normal;
+  transition: border-color 0.2s ease;
 }
 
-.booking-form input:focus {
-  outline: none;
-  border-color: var(--gold);
+.booking-form input::placeholder {
+  color: var(--rule-strong);
+}
+
+.booking-form input:hover {
+  border-color: var(--rule-strong);
 }
 
 .booking-form input[aria-invalid='true'] {
@@ -511,86 +808,142 @@ button.card:hover {
 }
 
 .error {
+  display: block;
+  margin-top: 0.4rem;
   color: var(--danger);
+  font-family: var(--body);
   font-size: 0.78rem;
-  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
-.form-actions {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+.error.banner {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--danger-tint);
+  border-left: 2px solid var(--danger);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
 }
 
-.form-actions.center {
-  justify-content: center;
-}
-
+/* ---------- Buttons ---------- */
 .btn {
-  border-radius: 10px;
+  font-family: var(--body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius);
   border: 1px solid transparent;
-  padding: 0.65rem 1.3rem;
-  font: inherit;
-  font-weight: 700;
   cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .btn.primary {
-  background: var(--gold);
-  color: #1a1204;
+  background: var(--brass);
+  color: var(--on-brass);
 }
 
 .btn.primary:hover:not(:disabled) {
-  background: var(--gold-strong);
+  opacity: 0.88;
 }
 
 .btn.primary:disabled {
-  opacity: 0.45;
+  background: var(--rule);
+  color: var(--muted);
   cursor: not-allowed;
 }
 
 .btn.ghost {
   background: transparent;
-  border-color: var(--border);
-  color: var(--text);
+  border-color: var(--rule);
+  color: var(--ink-soft);
 }
 
 .btn.ghost:hover {
-  border-color: var(--gold);
+  border-color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .btn.danger {
   background: transparent;
-  border-color: var(--danger);
+  border-color: var(--rule);
   color: var(--danger);
 }
 
 .btn.danger:hover {
-  background: var(--danger);
-  color: #fff;
+  border-color: var(--danger);
+  background: var(--danger-tint);
 }
 
 .small-btn {
   padding: 0.4rem 0.9rem;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
 }
 
-/* ---------- Success & bookings list ---------- */
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.form-actions.center {
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* ---------- Success & empty ---------- */
 .success {
   text-align: center;
-  padding: 2.5rem 1.5rem;
-  margin-top: 2rem;
   align-items: center;
+  padding: 3.5rem 2rem;
+  margin-top: 2.5rem;
 }
 
 .success-icon {
-  font-size: 2.5rem;
+  font-size: 1.75rem;
+  color: var(--success);
+}
+
+.success h2 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 2rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  margin-top: 2.5rem;
+}
+
+.empty-icon {
+  font-size: 1.75rem;
+}
+
+/* ---------- Bookings ---------- */
+.bookings {
+  margin-top: 2.5rem;
+}
+
+.bookings section + section {
+  margin-top: 3rem;
+}
+
+.bookings h3 {
+  color: var(--muted);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .bookings-list {
   list-style: none;
   padding: 0;
-  margin: 1.5rem 0 0;
+  margin: 1.25rem 0 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -599,42 +952,77 @@ button.card:hover {
 .booking-row {
   flex-direction: row;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
+}
+
+.booking-row.past {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.7;
 }
 
 .booking-icon {
-  font-size: 1.6rem;
+  font-size: 1.25rem;
 }
 
 .booking-info {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.15rem;
   flex: 1;
+  min-width: 0;
+}
+
+.booking-info strong {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .booking-side {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.empty-state {
-  text-align: center;
-  padding: 4rem 1rem;
+@media (max-width: 560px) {
+  .booking-row {
+    flex-wrap: wrap;
+  }
+
+  .booking-side {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
 }
 
-.empty-icon {
-  font-size: 3rem;
-  display: block;
-  margin-bottom: 0.75rem;
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* ---------- Footer ---------- */
-.footer {
-  margin-top: 3rem;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  padding-top: 1.25rem;
+main section,
+.success,
+.empty-state,
+.bookings {
+  animation: rise 0.35s cubic-bezier(0.2, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

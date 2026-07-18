@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { formatDate } from '../data'
+import { validateCustomer } from '../lib/validation'
+import type { CustomerErrors } from '../lib/validation'
 import type { Barber, Customer, Service } from '../types'
 
 interface Props {
@@ -14,21 +16,14 @@ interface Props {
 export default function BookingForm({ service, barber, date, time, onConfirm, onBack }: Props) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
-  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({})
-
-  const validate = () => {
-    const next: { name?: string; phone?: string } = {}
-    if (name.trim().length < 2) next.name = 'Please enter your full name'
-    if (!/^\+?[0-9\s()-]{7,15}$/.test(phone.trim())) next.phone = 'Please enter a valid phone number'
-    setErrors(next)
-    return Object.keys(next).length === 0
-  }
+  const [errors, setErrors] = useState<CustomerErrors>({})
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (validate()) {
-      onConfirm({ name: name.trim(), phone: phone.trim() })
-    }
+    const customer: Customer = { name: name.trim(), phone: phone.trim() }
+    const next = validateCustomer(customer)
+    setErrors(next)
+    if (Object.keys(next).length === 0) onConfirm(customer)
   }
 
   return (
@@ -70,10 +65,16 @@ export default function BookingForm({ service, barber, date, time, onConfirm, on
             type="text"
             value={name}
             placeholder="e.g. Ali Aliyev"
+            autoComplete="name"
             onChange={(e) => setName(e.target.value)}
             aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'name-error' : undefined}
           />
-          {errors.name && <span className="error">{errors.name}</span>}
+          {errors.name && (
+            <span className="error" id="name-error" role="alert">
+              {errors.name}
+            </span>
+          )}
         </label>
         <label>
           Phone number
@@ -81,10 +82,16 @@ export default function BookingForm({ service, barber, date, time, onConfirm, on
             type="tel"
             value={phone}
             placeholder="+994 50 123 45 67"
+            autoComplete="tel"
             onChange={(e) => setPhone(e.target.value)}
             aria-invalid={!!errors.phone}
+            aria-describedby={errors.phone ? 'phone-error' : undefined}
           />
-          {errors.phone && <span className="error">{errors.phone}</span>}
+          {errors.phone && (
+            <span className="error" id="phone-error" role="alert">
+              {errors.phone}
+            </span>
+          )}
         </label>
         <div className="form-actions">
           <button type="button" className="btn ghost" onClick={onBack}>

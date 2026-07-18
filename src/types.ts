@@ -31,6 +31,11 @@ export interface Booking {
   date: string
   /** "HH:MM" */
   time: string
+  /**
+   * Duration snapshot taken at booking time, so availability stays correct even
+   * if the service catalogue changes later.
+   */
+  durationMin: number
   customer: Customer
   createdAt: number
 }

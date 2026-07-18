@@ -1,12 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { SLOT_MINUTES, getService } from '../data'
+import { isUpcoming } from '../lib/availability'
 import type { Booking } from '../types'
 
 const STORAGE_KEY = 'trimtime-bookings'
 
+/** Bookings saved before durations were tracked fall back to the catalogue. */
+function migrate(raw: unknown): Booking[] {
+  if (!Array.isArray(raw)) return []
+  return raw
+    .filter((b): b is Booking => !!b && typeof b === 'object' && typeof b.id === 'string')
+    .map((b) => ({
+      ...b,
+      durationMin: b.durationMin ?? getService(b.serviceId)?.durationMin ?? SLOT_MINUTES,
+    }))
+}
+
 function load(): Booking[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? (JSON.parse(raw) as Booking[]) : []
+    return raw ? migrate(JSON.parse(raw)) : []
   } catch {
     return []
   }
@@ -16,19 +29,22 @@ export function useBookings() {
   const [bookings, setBookings] = useState<Booking[]>(load)
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings))
+    } catch {
+      // Storage full or blocked (private mode) — the app still works in memory.
+    }
   }, [bookings])
 
-  const addBooking = (booking: Booking) => {
+  const addBooking = useCallback((booking: Booking) => {
     setBookings((prev) => [booking, ...prev])
-  }
+  }, [])
 
-  const cancelBooking = (id: string) => {
+  const cancelBooking = useCallback((id: string) => {
     setBookings((prev) => prev.filter((b) => b.id !== id))
-  }
+  }, [])
 
-  const isSlotTaken = (barberId: string, date: string, time: string) =>
-    bookings.some((b) => b.barberId === barberId && b.date === date && b.time === time)
+  const upcomingCount = useMemo(() => bookings.filter((b) => isUpcoming(b)).length, [bookings])
 
-  return { bookings, addBooking, cancelBooking, isSlotTaken }
+  return { bookings, addBooking, cancelBooking, upcomingCount }
 }
