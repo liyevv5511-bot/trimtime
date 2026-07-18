@@ -3,6 +3,8 @@
 A modern online appointment booking app for barbershops, built with **React + TypeScript + Vite**.
 Pick a service, choose your barber, select a date & time slot, and confirm — all in a smooth 4-step wizard.
 
+**🔗 Live Demo: [trimtime-three.vercel.app](https://trimtime-three.vercel.app/)**
+
 ## ✨ Features
 
 - **4-step booking wizard** — service → barber → date & time → confirmation, with a visual progress stepper
